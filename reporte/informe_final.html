@@ -645,6 +645,201 @@
                     €/hora</strong>. <em>Fuente: Indeed España (Oct 2026)</em>.</li>
         </ul>
 
+        <h3>2.3. Interpretación del Valor de la Hora del Vendedor (\( S_{hora} \))</h3>
+        <p>En la ecuación de costo, \( S_{hora} \) representa el <strong>costo directo del tiempo de conducción del
+                vendedor</strong> (salario horario base de 10.6 €/h) y, en sentido económico amplio, el <strong>costo de
+                oportunidad del tiempo al volante</strong>: cada hora invertida en carretera es una hora que el vendedor
+            no dedica a visitar clientes o cerrar ventas.</p>
+        <ul>
+            <li><strong>Peso dominante en el presupuesto:</strong> Con los parámetros base (10.6 €/h y 0.07176 €/km), el
+                costo del tiempo explica alrededor del <strong>63 % del costo total del viaje</strong> (~841–871 €), muy
+                por encima del combustible (~34 %) y los peajes (~2–3 %).</li>
+            <li><strong>Regla de intercambio tiempo–peaje:</strong> A 10.6 €/h, cada minuto ahorrado equivale a
+                <strong>0.18 €</strong>. Un peaje solo resulta rentable cuando el ahorro combinado en horas de
+                conducción y combustible que produce supera su tarifa.</li>
+            <li><strong>Lectura por perfil en el análisis de sensibilidad (5–40 €/h):</strong> Valores bajos (5–10 €/h)
+                modelan operarios estándar donde conviene evitar peajes; valores altos (15–40 €/h) reflejan perfiles
+                comerciales sénior, costos laborales totales (seguridad social, dietas) o alta urgencia logística, donde
+                el tiempo es tan caro que resulta más económico pagar autopistas de peaje.</li>
+            <li><strong>Alcance del término:</strong> Dado que \( T_{ij} \) proviene de OSRM, \( T_{ij} \times S_{hora} \)
+                contabiliza exclusivamente el <em>tiempo neto de conducción</em> entre capitales; no incluye tiempos de
+                atención a clientes ni pernoctaciones (que serían constantes para las 47 paradas).</li>
+        </ul>
+
+        <h3>2.4. Cobertura y Registro de la Matriz de Peajes</h3>
+        <p>La matriz de peajes (<code>data/tsp/matriz_peajes_euros.csv</code>) es simétrica de \( 47 \times 47 \) y
+            registra exactamente <strong>16 pares bidireccionales</strong> con tarifa mayor a cero (de los \(
+            \binom{47}{2} = 1,081 \) pares posibles; el resto vale 0.00 €):</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Tramo (bidireccional)</th>
+                    <th>Peaje (€)</th>
+                    <th>¿Usado por ACO?</th>
+                    <th>¿Usado por GA?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Bilbao ↔ Zaragoza</td>
+                    <td>39.90 €</td>
+                    <td>No</td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Logroño ↔ Zaragoza</td>
+                    <td>20.70 €</td>
+                    <td>No</td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Bilbao ↔ Logroño</td>
+                    <td>19.60 €</td>
+                    <td>No</td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>A Coruña ↔ Pontevedra</td>
+                    <td>16.35 €</td>
+                    <td>No</td>
+                    <td><strong>Sí</strong></td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>León ↔ Oviedo</td>
+                    <td>16.20 €</td>
+                    <td><strong>Sí</strong></td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>A Coruña ↔ Ourense</td>
+                    <td>16.05 €</td>
+                    <td>No</td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>Madrid ↔ Valladolid</td>
+                    <td>15.70 €</td>
+                    <td>No</td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>Madrid ↔ Zamora</td>
+                    <td>15.70 €</td>
+                    <td>No</td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td>Cádiz ↔ Málaga</td>
+                    <td>12.00 €</td>
+                    <td>No</td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>Ávila ↔ Madrid</td>
+                    <td>11.85 €</td>
+                    <td>No</td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td>11</td>
+                    <td>Madrid ↔ Segovia</td>
+                    <td>8.60 €</td>
+                    <td>No</td>
+                    <td><strong>Sí</strong></td>
+                </tr>
+                <tr>
+                    <td>12</td>
+                    <td>Ourense ↔ Pontevedra</td>
+                    <td>7.25 €</td>
+                    <td><strong>Sí</strong></td>
+                    <td><strong>Sí</strong></td>
+                </tr>
+                <tr>
+                    <td>13</td>
+                    <td>León ↔ Lugo</td>
+                    <td>6.20 €</td>
+                    <td>No</td>
+                    <td><strong>Sí</strong></td>
+                </tr>
+                <tr>
+                    <td>14</td>
+                    <td>León ↔ Ourense</td>
+                    <td>6.20 €</td>
+                    <td>No</td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td>15</td>
+                    <td>Córdoba ↔ Málaga</td>
+                    <td>4.35 €</td>
+                    <td>No</td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td>16</td>
+                    <td>Madrid ↔ Málaga</td>
+                    <td>4.35 €</td>
+                    <td>No</td>
+                    <td>No</td>
+                </tr>
+            </tbody>
+        </table>
+        <p><em>Tabla 4. Tramos con peaje registrados en la matriz simétrica de costos y su selección en las rutas
+                óptimas de ACO y GA.</em></p>
+
+        <p><strong>¿Por qué los peajes cubren tan pocos tramos?</strong></p>
+        <ul>
+            <li><strong>Red española mayoritariamente gratuita:</strong> La mayor parte de las vías de gran capacidad en
+                España son autovías libres de peaje (A-1 a A-8, A-62, A-66, etc.) y en años recientes se liberalizaron
+                autopistas clave tras vencer sus concesiones (AP-1, AP-2, AP-4 y gran parte de la AP-7).</li>
+            <li><strong>Mapeo restringido a capitales adyacentes:</strong> La matriz solo penalizó las conexiones
+                directas lógicas entre capitales vecinas que atraviesan autopistas estatales vigentes (AP-6/51/61, AP-9,
+                AP-53, AP-66, AP-68, AP-71, AP-46 y AP-7 Costa del Sol), dejando en 0 € los pares no adyacentes.</li>
+            <li><strong>Alcance de la fuente y de la API:</strong> OSRM no devuelve tarifas de peaje, por lo que la
+                carga fue manual sobre la red estatal, sin incluir autopistas de titularidad autonómica o foral (como la
+                AP-8 en el País Vasco o la AP-15 en Navarra).</li>
+        </ul>
+
+        <p><strong>¿Qué pasaría si se cubriesen más tramos?</strong></p>
+        <ul>
+            <li><strong>Pares lejanos (no adyacentes):</strong> Su impacto sobre el circuito óptimo del TSP sería mínimo,
+                ya que los algoritmos descartan de antemano las aristas muy largas por su elevado costo en distancia y
+                tiempo; sin embargo, cubrirlos eliminaría el sesgo de tratar como «libres de peaje» saltos largos en las
+                primeras iteraciones.</li>
+            <li><strong>Pares adyacentes faltantes (ej. red foral/autonómica):</strong> Incluir tramos como Bilbao ↔
+                Donostia/San Sebastián (AP-8) o Pamplona ↔ Zaragoza (AP-15/AP-68) incrementaría ligeramente el costo
+                total real del circuito y podría reordenar la secuencia de visita en el norte peninsular.</li>
+            <li><strong>Efecto de rutas alternativas:</strong> En la formulación actual, OSRM entrega una única ruta por
+                par \((i, j)\), por lo que el optimizador solo esquiva un peaje cambiando el orden de las ciudades. Si se
+                habilitaran dos aristas por par (autopista con peaje vs. vía nacional gratuita), el problema pasaría a un
+                <em>TSP sobre multigrafo</em>, permitiendo decisiones más finas entre tiempo y peaje en cada tramo.</li>
+        </ul>
+
+        <p><strong>¿Cómo se podrían cubrir más tramos?</strong></p>
+        <ul>
+            <li><strong>APIs de ruteo con peajes nativos:</strong> Consultar los \( 47 \times 47 \) pares mediante
+                servicios que calculan automáticamente la tarifa exacta del recorrido, como <em>Google Routes API</em>
+                (cómputo de <code>TOLLS</code>), <em>HERE Routing API</em> o <em>TollGuru</em>.</li>
+            <li><strong>Cruce geoespacial automático (OSRM + GIS/OSM):</strong> Descargar la geometría completa de cada
+                ruta desde OSRM e intersectarla con la capa oficial de tramos/casetas de peaje (estatal, autonómica y
+                foral) para acumular automáticamente los peajes de cualquier par de capitales.</li>
+            <li><strong>Consulta dual con y sin peaje:</strong> Evaluar cada par \((i, j)\) en modo estándar y con
+                exclusión de peajes (<code>exclude=toll</code>), seleccionando el menor costo efectivo \( C_{ij} =
+                \min(C_{ij}^{\text{peaje}}, C_{ij}^{\text{libre}}) \) para cada valor de \( S_{hora} \).</li>
+        </ul>
+
         <h2>3. Algoritmos Bioinspirados Implementados</h2>
         <h3>3.1. Colonia de Hormigas (ACO)</h3>
         <p>El algoritmo ACO construye rutas estocásticamente usando la regla de transición:</p>
@@ -847,6 +1042,205 @@
                 los valores vecinos (47 y 80). Además, la rejilla se ejecutó con un valor del tiempo de \( S_{hora}=12
                 \) €/h, por lo que sus costos absolutos no son directamente comparables con los de las demás secciones
                 (10.6 €/h).</p>
+        </div>
+
+        <div id="comparativa-tsp">
+            <h3>4.5. Comparativa Final (ACO vs. GA) y Ruta Recomendada para el Vendedor</h3>
+            <p>A continuación se contrastan los costos desglosados y las métricas operativas de las mejores rutas
+                encontradas por la <strong>Colonia de Hormigas (ACO)</strong> y el <strong>Algoritmo Genético
+                    (GA)</strong> bajo la misma configuración experimental (semilla 28, \( S_{hora} = 10.6 \) €/h,
+                consumo de 3.9 L/100 km y combustible a 1.84 €/L, equivalente a 0.07176 €/km):</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Métrica / Componente de Costo</th>
+                        <th>Colonia de Hormigas (ACO)</th>
+                        <th>Algoritmo Genético (GA)</th>
+                        <th>Diferencia (GA vs. ACO)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Distancia total recorrida</strong></td>
+                        <td>6,624.42 km</td>
+                        <td>6,321.62 km</td>
+                        <td>−302.80 km (−4.57 %)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tiempo total al volante</strong></td>
+                        <td>82.16 horas</td>
+                        <td>79.38 horas</td>
+                        <td>−2.78 horas (−3.38 %)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Costo de combustible</strong> (0.07176 €/km)</td>
+                        <td>475.37 €</td>
+                        <td>453.64 €</td>
+                        <td>−21.73 € (−4.57 %)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Costo de horas / sueldo</strong> (10.6 €/h)</td>
+                        <td>870.90 €</td>
+                        <td>841.43 €</td>
+                        <td>−29.47 € (−3.38 %)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Costo de peajes pagados</strong></td>
+                        <td>23.45 € (2 tramos)</td>
+                        <td>38.40 € (4 tramos)</td>
+                        <td>+14.95 € (+63.75 %)</td>
+                    </tr>
+                    <tr style="background-color: #eafaf1; font-weight: bold;">
+                        <td>COSTO TOTAL DEL VIAJE</td>
+                        <td>1,369.71 €</td>
+                        <td>1,333.47 € (Óptimo)</td>
+                        <td>−36.24 € (−2.65 %)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Peajes incluidos en la ruta</strong></td>
+                        <td>León ↔ Oviedo (16.20 €)<br>Ourense ↔ Pontevedra (7.25 €)</td>
+                        <td>A Coruña ↔ Pontevedra (16.35 €)<br>Pontevedra ↔ Ourense (7.25 €)<br>Lugo ↔ León
+                            (6.20 €)<br>Segovia ↔ Madrid (8.60 €)</td>
+                        <td>GA asume 2 peajes más para acortar el circuito</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Convergencia del mejor resultado</strong></td>
+                        <td>Iteración 35 (de 100)</td>
+                        <td>Generación 398 (de 400)</td>
+                        <td>ACO converge más rápido; GA alcanza menor costo</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><em>Tabla 5. Comparativa de costos y desempeño entre Colonia de Hormigas (ACO) y Algoritmo Genético (GA)
+                    para el circuito cerrado de las 47 capitales peninsulares.</em></p>
+
+            <div
+                style="background-color: #f4f9f4; border-left: 5px solid #27ae60; padding: 15px 20px; margin: 20px 0; border-radius: 4px;">
+                <p style="margin-top: 0;"><strong>¿Cuál es la ruta que debemos entregar al vendedor?</strong></p>
+                <p>Se debe entregar la ruta obtenida por el <strong>Algoritmo Genético (GA)</strong>, con un costo total
+                    de <strong>1,333.47 €</strong>. Frente a la solución de la Colonia de Hormigas (1,369.71 €), esta
+                    ruta ahorra <strong>36.24 € (−2.65 %)</strong>, reduce el desplazamiento en <strong>302.80
+                        km</strong> y recorta <strong>2.78 horas</strong> de conducción.</p>
+                <p><strong>Compromiso económico (peajes vs. tiempo y combustible):</strong> Aunque el GA gasta
+                    <strong>14.95 € más en peajes</strong> (38.40 € frente a 23.45 € de ACO), esa inversión se compensa
+                    con creces al ahorrar <strong>21.73 € en combustible</strong> y <strong>29.47 € en sueldo por
+                        horas al volante</strong> (51.20 € de ahorro combinado). Visualmente, esto se refleja en la
+                    eliminación de rodeos largos en el noroeste y oeste peninsular.</p>
+                <p style="margin-bottom: 6px;"><strong>Itinerario recomendado para el vendedor (circuito cerrado de 47
+                        capitales):</strong></p>
+                <p style="font-size: 13.5px; line-height: 1.7; margin-top: 0; margin-bottom: 6px;">
+                    A Coruña → Pontevedra → Ourense → Lugo → León → Burgos → Palencia → Valladolid → Zamora → Salamanca
+                    → Cáceres → Badajoz → Huelva → Sevilla → Cádiz → Córdoba → Jaén → Granada → Málaga → Almería →
+                    Murcia → Alacant/Alicante → Albacete → Ciudad Real → Toledo → Ávila → Segovia → Madrid → Guadalajara
+                    → Cuenca → Teruel → Castelló de la Plana/Castellón de la Plana → Valencia → Tarragona → Barcelona →
+                    Girona → Lleida → Huesca → Zaragoza → Soria → Logroño → Pamplona/Iruña → Donostia/San Sebastián →
+                    Vitoria-Gasteiz → Bilbao → Santander → Oviedo → A Coruña.
+                </p>
+                <p style="font-size: 12.5px; color: #555; margin-bottom: 0;"><em>Nota: Al tratarse de un circuito
+                        cerrado y simétrico en peajes, el vendedor puede iniciar el recorrido en su ciudad base y
+                        mantener exactamente el mismo orden cíclico con el mismo costo total.</em></p>
+            </div>
+        </div>
+
+        <div id="comparativa-integral">
+            <h3>4.6. Comparativa con Escenario de Coste Laboral Integral (18.0 €/h)</h3>
+            <p>Para evaluar el impacto de usar el <strong>coste real para la empresa</strong> en lugar del salario
+                nominal, se ejecutaron nuevamente ambos algoritmos (misma semilla 28 y configuración de
+                <code>configs/parte2.yaml</code>) con un <strong>coste laboral integral en ruta de 18.0 €/h</strong>,
+                construido a partir de cuatro componentes en el marco laboral español (sin duplicar combustible ni
+                peajes, y dejando el alojamiento fuera por ser un costo por noche):</p>
+            <ul>
+                <li><strong>Salario bruto base:</strong> 10.60 €/h.</li>
+                <li><strong>Seguridad Social a cargo de la empresa (~32 %):</strong> +3.39 €/h (contingencias comunes,
+                    desempleo, FOGASA, formación, MEI y accidentes de trabajo en conducción).</li>
+                <li><strong>Prorrateo de vacaciones, festivos y absentismo (~10 %):</strong> +1.06 €/h.</li>
+                <li><strong>Dietas de manutención en ruta:</strong> +3.33 €/h (referencia diaria de 26.67 €/día sin
+                    pernocta repartida en jornada de 8 h).</li>
+            </ul>
+            <p>La suma (~18.38 €/h, redondeada a <strong>18.0 €/h</strong>) se ubica además en la zona de quiebre de
+                15–20 €/h identificada en el análisis de sensibilidad (Figura 2). La Tabla 6 contrasta directamente
+                ambos escenarios:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Métrica / Componente</th>
+                        <th>ACO Base<br>(10.6 €/h)</th>
+                        <th>GA Base<br>(10.6 €/h)</th>
+                        <th>ACO Integral<br>(18.0 €/h)</th>
+                        <th>GA Integral<br>(18.0 €/h)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Distancia total</strong></td>
+                        <td>6,624.42 km</td>
+                        <td>6,321.62 km</td>
+                        <td>6,738.45 km</td>
+                        <td>6,321.51 km</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tiempo al volante</strong></td>
+                        <td>82.16 h</td>
+                        <td>79.38 h</td>
+                        <td>83.72 h</td>
+                        <td>79.61 h</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Combustible</strong> (0.07176 €/km)</td>
+                        <td>475.37 €</td>
+                        <td>453.64 €</td>
+                        <td>483.55 €</td>
+                        <td>453.63 €</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Costo de horas / personal</strong></td>
+                        <td>870.90 € (63.6 %)</td>
+                        <td>841.43 € (63.1 %)</td>
+                        <td>1,506.96 € (75.4 %)</td>
+                        <td>1,432.98 € (74.8 %)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Peajes pagados</strong></td>
+                        <td>23.45 € (2 tramos)</td>
+                        <td>38.40 € (4 tramos)</td>
+                        <td>7.25 € (1 tramo)</td>
+                        <td>29.80 € (3 tramos)</td>
+                    </tr>
+                    <tr style="background-color: #eafaf1; font-weight: bold;">
+                        <td>COSTO TOTAL DEL VIAJE</td>
+                        <td>1,369.71 €</td>
+                        <td>1,333.47 €</td>
+                        <td>1,997.76 €</td>
+                        <td>1,916.41 € (Óptimo)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ventaja GA frente a ACO</strong></td>
+                        <td colspan="2">−36.24 € (−2.65 %) · −2.78 h · −302.80 km</td>
+                        <td colspan="2"><strong>−81.35 € (−4.07 %) · −4.11 h · −416.94 km</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><em>Tabla 6. Comparativa entre el escenario base (salario nominal de 10.6 €/h) y el escenario de coste
+                    laboral integral en ruta (18.0 €/h) para ACO y GA con semilla 28.</em></p>
+
+            <p><strong>Hallazgos clave de la comparación:</strong></p>
+            <ul>
+                <li><strong>El Algoritmo Genético consolida y duplica su ventaja:</strong> Al pasar de 10.6 €/h a 18.0
+                    €/h, el ahorro de GA frente a ACO crece de <strong>36.24 € (−2.65 %)</strong> a <strong>81.35 €
+                        (−4.07 %)</strong>, evitando 4.11 horas adicionales al volante y 416.94 km de rodeo.</li>
+                <li><strong>Subestimación presupuestaria del modelo nominal:</strong> Usar el coste laboral integral
+                    incrementa el presupuesto real de la ruta óptima en <strong>+582.94 € (+43.7 %)</strong> (de
+                    1,333.47 € a 1,916.41 €) y eleva el peso del tiempo del <strong>63.1 % al 74.8 %</strong> del costo
+                    total.</li>
+                <li><strong>Eficiencia en peajes y mejora de ruta:</strong> En el escenario integral, GA paga 22.55 €
+                    más en peajes que ACO (29.80 € en <em>A Coruña ↔ Pontevedra</em>, <em>Pontevedra ↔ Ourense</em> y
+                    <em>Lugo ↔ León</em> frente a 7.25 € de ACO), pero recupera 103.90 € entre horas y combustible.
+                    Además, la ruta hallada por GA a 18.0 €/h resulta <strong>4.47 € más barata</strong> que la ruta
+                    base evaluada a 18.0 €/h (1,916.41 € frente a 1,920.88 €), pues elimina el peaje <em>Madrid ↔
+                        Segovia</em> (8.60 €) a cambio de solo 0.23 h adicionales (4.14 € a 18 €/h).</li>
+            </ul>
         </div>
 
         <style>
