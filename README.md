@@ -10,10 +10,10 @@ A continuación, se presentan los enlaces a los videos explicativos detallando l
    Video Salome Murillo Gaviria: https://youtu.be/CFZ9XmSOUns
    Video Oky Ruiz de la Rosa: https://youtu.be/cnhzBbiD9UE?si=g88Om7LbiK1w2WYi 
 🎥 Video Aporte Parte 2 (Problema del Viajante - TSP): 
-    Video Nicolas David Zambrano Murcia: https://youtu.be/QMLBV_nOB4c 
+    Video Nicolas David Zambrano Murcia: https://youtu.be/O4deDd2ITDY
     Video Andres Perez Cano: https://www.youtube.com/watch?v=bGIumkBk4j8 
 
-📋 Descripción del Proyecto
+📋 Descripción del Proyecto 
 
 El proyecto está dividido en dos partes principales:
 
