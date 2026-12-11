@@ -11,7 +11,7 @@ A continuación, se presentan los enlaces a los videos explicativos detallando l
    Video Oky Ruiz de la Rosa: https://youtu.be/cnhzBbiD9UE?si=g88Om7LbiK1w2WYi 
 🎥 Video Aporte Parte 2 (Problema del Viajante - TSP): 
     Video Nicolas David Zambrano Murcia: https://youtu.be/O4deDd2ITDY
-    Video Andres Perez Cano: https://www.youtube.com/watch?v=bGIumkBk4j8 
+    Video Andres Perez Cano: https://www.youtube.com/watch?v=Z0bI75Q-flE 
 
 📋 Descripción del Proyecto 
 
