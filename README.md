@@ -11,7 +11,7 @@ A continuación, se presentan los enlaces a los videos explicativos detallando l
 ### 🎥 Video Aporte Parte 1 (Optimización Continua)
 
 - **Video Salome Murillo Gaviria:** https://youtu.be/OXf02A7xj6E
-- **Video Oky Ruiz de la Rosa:** https://youtu.be/cnhzBbiD9UE?si=g88Om7LbiK1w2WYi
+- **Video Oky Ruiz de la Rosa:** https://youtu.be/1lE1zaRjxDE?si=DFXF19XJLj7uctn9
 
 ### 🎥 Video Aporte Parte 2 (Problema del Viajante - TSP)
 
