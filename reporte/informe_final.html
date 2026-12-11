@@ -176,6 +176,119 @@
             utiliza 20 partículas, \(w=0.7298\), \(c_1=c_2=1.49618\) (Clerc y Kennedy, 2002) y velocidad máxima del 50 % del ancho del dominio.
             DE/rand/1/bin utiliza población de 20, \(F=0.5\) y \(CR=0.9\). Los tres métodos poblacionales aplican sus
             mecanismos de reparación de límites.</p>
+
+<h3>Ecuaciones de los algoritmos implementados</h3>
+
+<h4>Algoritmo Genético (GA)</h4>
+
+<p><strong>Selección por torneo:</strong> se seleccionan aleatoriamente tres individuos y se elige el que tenga el menor valor de la función objetivo:</p>
+
+<p>\[
+x_{\text{padre}}=\arg\min_{x\in T}f(x)
+\]</p>
+
+<p>Donde \(T\) representa el conjunto de tres individuos seleccionados.</p>
+
+<p><strong>Cruce BLX-\(\alpha\):</strong> para cada coordenada de dos progenitores se calcula:</p>
+
+<p>\[
+d_j=|x_j^{(2)}-x_j^{(1)}|
+\]</p>
+
+<p>El intervalo de generación del descendiente se define como:</p>
+
+<p>\[
+I_j=[
+\min(x_j^{(1)},x_j^{(2)})-\alpha d_j,\;
+\max(x_j^{(1)},x_j^{(2)})+\alpha d_j
+]
+\]</p>
+
+<p>La coordenada del descendiente se obtiene mediante:</p>
+
+<p>\[
+y_j\sim U(I_j)
+\]</p>
+
+<p>Se utiliza \(\alpha=0.5\) y una probabilidad de cruce de 0.9.</p>
+
+<p><strong>Mutación gaussiana:</strong> a cada coordenada se le puede agregar una perturbación aleatoria:</p>
+
+<p>\[
+y'_j=y_j+\epsilon_j
+\]</p>
+
+<p>\[
+\epsilon_j\sim\mathcal{N}(0,\sigma_j^2),
+\qquad
+\sigma_j=0.05(x_{\max,j}-x_{\min,j})
+\]</p>
+
+<p>La probabilidad de mutación por coordenada es \(p_m=1/n\), donde \(n\) es la dimensión del problema. Finalmente, los valores que exceden los límites del dominio se recortan para mantener las soluciones dentro del intervalo permitido. Se conservan los dos mejores individuos mediante elitismo.</p>
+
+<h4>Enjambre de Partículas (PSO)</h4>
+
+<p>La velocidad de cada partícula se actualiza considerando su mejor posición individual y la mejor posición global:</p>
+
+<p>\[
+v_i^{t+1}=
+wv_i^t+
+c_1r_1(p_i-x_i^t)+
+c_2r_2(g-x_i^t)
+\]</p>
+
+<p>La posición se actualiza mediante:</p>
+
+<p>\[
+x_i^{t+1}=x_i^t+v_i^{t+1}
+\]</p>
+
+<p>Donde \(x_i^t\) representa la posición, \(v_i^t\) la velocidad, \(p_i\) la mejor posición individual y \(g\) la mejor posición global. Los valores \(r_1\) y \(r_2\) son aleatorios entre 0 y 1.</p>
+
+<p>La velocidad se limita al 50 % del ancho del dominio:</p>
+
+<p>\[
+v_i^{t+1}=
+\operatorname{clip}(v_i^{t+1},-v_{\max},v_{\max})
+\]</p>
+
+<p>Si una partícula sale del dominio, su posición se lleva al límite correspondiente y la componente de velocidad que salió del dominio se establece en cero. Se utilizan \(w=0.7298\) y \(c_1=c_2=1.49618\).</p>
+
+<h4>Evolución Diferencial (DE/rand/1/bin)</h4>
+
+<p><strong>Mutación:</strong> se seleccionan tres individuos distintos entre sí y diferentes del individuo actual para generar un vector mutante:</p>
+
+<p>\[
+v_i^{t+1}=
+x_{r_1}^t+F(x_{r_2}^t-x_{r_3}^t)
+\]</p>
+
+<p>Donde \(F=0.5\) es el factor de escala.</p>
+
+<p><strong>Recombinación binomial:</strong> se construye un vector de prueba combinando el individuo actual con el vector mutante:</p>
+
+<p>\[
+u_{i,j}^{t+1}=
+\begin{cases}
+v_{i,j}^{t+1}, & \text{si } rand_j<CR
+\text{ o }j=j_{\text{rand}}\\
+x_{i,j}^{t}, & \text{en otro caso}
+\end{cases}
+\]</p>
+
+<p>Donde \(CR=0.9\) es la probabilidad de recombinación y \(j_{\text{rand}}\) garantiza que al menos una coordenada provenga del vector mutante.</p>
+
+<p>Las coordenadas que quedan fuera del dominio se generan nuevamente de forma aleatoria dentro de los límites permitidos.</p>
+
+<p><strong>Selección:</strong> el vector de prueba reemplaza al individuo actual si su valor objetivo es menor o igual:</p>
+
+<p>\[
+x_i^{t+1}=
+\begin{cases}
+u_i^{t+1}, & \text{si } f(u_i^{t+1})\leq f(x_i^t)\\
+x_i^t, & \text{en otro caso}
+\end{cases}
+\]</p>
         <table>
             <thead>
                 <tr>
@@ -631,6 +744,66 @@
             <li>\( P_{ij} \): Costo de peajes en euros.</li>
         </ul>
 
+<h3>Formulación matemática del Problema del Viajante de Comercio (TSP)</h3>
+
+<p>El problema se representa mediante un grafo \(G=(V,E)\), donde \(V\) contiene las 47 capitales y \(E\) representa las conexiones posibles entre ellas. Se define una variable binaria:</p>
+
+<p>\[
+x_{ij}=
+\begin{cases}
+1, & \text{si se utiliza la conexión de }i\text{ a }j\\
+0, & \text{en otro caso}
+\end{cases}
+\]</p>
+
+<p>El objetivo es minimizar el costo total del circuito:</p>
+
+<p>\[
+\min Z=
+\sum_{i\in V}
+\sum_{\substack{j\in V\\j\neq i}}
+C_{ij}x_{ij}
+\]</p>
+
+<p>Sujeto a las siguientes restricciones:</p>
+
+<p><strong>Una conexión de salida por ciudad:</strong></p>
+
+<p>\[
+\sum_{\substack{j\in V\\j\neq i}}x_{ij}=1
+\qquad \forall i\in V
+\]</p>
+
+<p><strong>Una conexión de entrada por ciudad:</strong></p>
+
+<p>\[
+\sum_{\substack{i\in V\\i\neq j}}x_{ij}=1
+\qquad \forall j\in V
+\]</p>
+
+<p><strong>Eliminación de subtours:</strong> se utilizan las restricciones de Miller-Tucker-Zemlin (MTZ), tomando la ciudad 1 como referencia:</p>
+
+<p>\[
+u_i-u_j+47x_{ij}\leq46
+\]</p>
+
+<p>\[
+1\leq u_i\leq46
+\qquad \forall i\in V\setminus\{1\}
+\]</p>
+
+<p>La primera restricción se aplica para \(i,j\in V\setminus\{1\}\), con \(i\neq j\).</p>
+
+<p><strong>Variables binarias:</strong></p>
+
+<p>\[
+x_{ij}\in\{0,1\}
+\qquad \forall i,j\in V,\;i\neq j
+\]</p>
+
+<p>Esta formulación representa un circuito cerrado que visita cada una de las 47 capitales exactamente una vez y minimiza el costo total del recorrido.</p>
+
+
         <h3>2.2. Justificación de los Datos</h3>
         <ul>
             <li><strong>Vehículo:</strong> Renault Clio Esprit Alpine (motor Full-hybrid) (Renault, s. f.-a, s. f.-b). Consumo homologado de <strong>3.9 L/100km</strong> (Renault, s. f.-c). Consulta: octubre de 2026.
@@ -849,6 +1022,31 @@
             Q/L_k \) (donde \( L_k \) es el costo de la ruta de la hormiga \( k \)). Se configuró \( \alpha=1.0 \) y \(
             \beta=2.0 \) para dar alta prioridad a los tramos locales económicos.</p>
 
+<p><strong>Actualización de feromonas:</strong> al finalizar la construcción de las rutas, se aplica evaporación sobre la matriz de feromonas:</p>
+
+<p>\[
+\tau_{ij}\leftarrow(1-\rho)\tau_{ij}
+\]</p>
+
+<p>Posteriormente, cada hormiga deposita feromona en las conexiones que utilizó. La cantidad depositada es inversamente proporcional al costo de su recorrido:</p>
+
+<p>\[
+\Delta\tau_{ij}^{k}=\frac{Q}{L_k}
+\]</p>
+
+<p>Donde \(Q=1000\) es la constante de depósito y \(L_k\) es el costo total de la ruta de la hormiga \(k\).</p>
+
+<p>La actualización completa se expresa como:</p>
+
+<p>\[
+\tau_{ij}\leftarrow
+(1-\rho)\tau_{ij}
++\sum_{k=1}^{m}\Delta\tau_{ij}^{k}
+\]</p>
+
+<p>Donde \(m=47\) es el número de hormigas y \(\rho=0.1\) es la tasa de evaporación. En la implementación, el depósito se realiza en ambos sentidos de cada conexión recorrida.</p>
+
+
         <h3>3.2. Algoritmo Genético (GA)</h3>
         <p>Cada individuo es una permutación de 47 enteros (Goldberg, 1989). Debido a la naturaleza combinatoria, se aplicó un
             <strong>Cruce de Orden (Order Crossover - OX)</strong> para preservar los subciclos sin duplicar ciudades.
@@ -856,6 +1054,39 @@
             ideal para desatar rutas cruzadas en el TSP. La población se fijó en 150 individuos con un 25% de
             probabilidad de mutación.
         </p>
+
+<p><strong>Función objetivo:</strong> cada individuo representa una permutación de las 47 ciudades. El costo total de una ruta se calcula sumando las conexiones consecutivas y el regreso a la ciudad inicial:</p>
+
+<p>\[
+F(\pi)=
+\sum_{k=1}^{46}C_{\pi_k,\pi_{k+1}}
++C_{\pi_{47},\pi_1}
+\]</p>
+
+<p>El algoritmo busca minimizar esta función objetivo.</p>
+
+<p><strong>Selección por torneo:</strong> se seleccionan tres individuos aleatorios y se escoge el de menor costo:</p>
+
+<p>\[
+\pi_{\text{padre}}=
+\arg\min_{\pi\in T}F(\pi)
+\]</p>
+
+<p>Donde \(T\) es el conjunto de tres individuos participantes en el torneo. Se conserva además el mejor individuo de cada generación mediante elitismo.</p>
+
+<p><strong>Cruce de Orden (OX):</strong> se selecciona un segmento de posiciones \([a,b]\) del primer progenitor y se copia en el descendiente. Las posiciones restantes se completan siguiendo el orden de las ciudades del segundo progenitor, omitiendo las que ya están presentes. Este procedimiento conserva una permutación válida de las 47 ciudades.</p>
+
+<p><strong>Mutación por inversión:</strong> se seleccionan dos posiciones \(a\) y \(b\) y se invierte el orden de las ciudades comprendidas entre ellas:</p>
+
+<p>\[
+\pi'=
+(\pi_1,\ldots,\pi_{a-1},
+\pi_b,\pi_{b-1},\ldots,\pi_a,
+\pi_{b+1},\ldots,\pi_{47})
+\]</p>
+
+<p>La mutación se aplica con una probabilidad de 0.25, manteniendo todas las ciudades en la ruta y modificando únicamente su orden.</p>
+
 
         <h2>4. Resultados y Análisis</h2>
         <h3>4.1. Visualización del Recorrido (Mapa de España)</h3>
